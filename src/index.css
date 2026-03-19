@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "system-ui", sans-serif;
+
+  /* 自定義顏色的主副色調 (Primary & Secondary)
+     因為追求靜謐與低飽和，我們使用非常黯淡的顏色 */
+  --color-lumen-bg: #0d0d0f; /* 極深的冷黑 */
+  --color-lumen-surface: #141417; /* 稍微有點灰的區塊黑 */
+  
+  --color-primary: #8da4be; /* 莫蘭迪冷灰藍，取代高飽和青色 */
+  --color-secondary: #5e6b77; /* 更深一點的鐵灰 */
+
+  /* 發光特效 (Glow Effect - Drop Shadow & Box Shadow) 
+     極微弱、邊緣羽化的發光，模擬殘光。*/
+  --shadow-glow-sm: 0 0 8px rgba(141, 164, 190, 0.15);
+  --shadow-glow-md: 0 0 15px rgba(141, 164, 190, 0.25);
+  --shadow-glow-lg: 0 0 30px rgba(141, 164, 190, 0.4);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-lumen-bg);
+    color: #e4e4e7; /* text-zinc-200 帶有點灰調的白 */
+    font-family: var(--font-sans);
+    letter-spacing: 0.03em; /* 稍微拉開字距增加空間感 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* 移除預設的點擊外框線，使用自定義的聚焦發光 */
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-glow-sm);
+    border-color: var(--color-primary);
+  }
+}
+
+/* 共用類別 (Utilities) 針對透明感與留白 */
+@layer utilities {
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  /* 深邃的陰影與微微的殘光結合 */
+  .residual-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  /* 營造呼吸感的動畫 */
+  .fade-in-slow {
+    animation: fadeIn 1.2s ease-in-out forwards;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px rgba(141, 164, 190, 0.3);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
