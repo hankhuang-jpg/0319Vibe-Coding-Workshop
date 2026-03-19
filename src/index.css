@@ -4,24 +4,24 @@
   --font-sans: "Inter", "system-ui", sans-serif;
 
   /* 自定義顏色的主副色調 (Primary & Secondary)
-     因為追求靜謐與低飽和，我們使用非常黯淡的顏色 */
-  --color-lumen-bg: #0d0d0f; /* 極深的冷黑 */
-  --color-lumen-surface: #141417; /* 稍微有點灰的區塊黑 */
+     因為追求靜謐與低飽和光明版，我們使用乾淨明亮的顏色 */
+  --color-lumen-bg: #f4f4f5; /* 淺灰色/米白背景 */
+  --color-lumen-surface: #ffffff; /* 純白色區塊 */
   
-  --color-primary: #8da4be; /* 莫蘭迪冷灰藍，取代高飽和青色 */
-  --color-secondary: #5e6b77; /* 更深一點的鐵灰 */
+  --color-primary: #4a637d; /* 較深的莫蘭迪藍，確保在白底的可讀性 */
+  --color-secondary: #8c9ba8; /* 稍淺的次要文字色/邊框色 */
 
   /* 發光特效 (Glow Effect - Drop Shadow & Box Shadow) 
-     極微弱、邊緣羽化的發光，模擬殘光。*/
-  --shadow-glow-sm: 0 0 8px rgba(141, 164, 190, 0.15);
-  --shadow-glow-md: 0 0 15px rgba(141, 164, 190, 0.25);
-  --shadow-glow-lg: 0 0 30px rgba(141, 164, 190, 0.4);
+     極微弱、邊緣羽化的發光，在白底使用暗黑色系殘光。*/
+  --shadow-glow-sm: 0 0 8px rgba(74, 99, 125, 0.15);
+  --shadow-glow-md: 0 0 15px rgba(74, 99, 125, 0.25);
+  --shadow-glow-lg: 0 0 30px rgba(74, 99, 125, 0.4);
 }
 
 @layer base {
   body {
     background-color: var(--color-lumen-bg);
-    color: #e4e4e7; /* text-zinc-200 帶有點灰調的白 */
+    color: #18181b; /* text-zinc-900 暗色的主要文字 */
     font-family: var(--font-sans);
     letter-spacing: 0.03em; /* 稍微拉開字距增加空間感 */
     -webkit-font-smoothing: antialiased;
@@ -40,15 +40,15 @@
 /* 共用類別 (Utilities) 針對透明感與留白 */
 @layer utilities {
   .glass-panel {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
   }
   
-  /* 深邃的陰影與微微的殘光結合 */
+  /* 輕盈的陰影與微微的殘光結合 */
   .residual-shadow {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.02);
   }
 
   /* 營造呼吸感的動畫 */
@@ -57,7 +57,7 @@
   }
   
   .glow-text {
-    text-shadow: 0 0 10px rgba(141, 164, 190, 0.3);
+    text-shadow: 0 0 10px rgba(74, 99, 125, 0.3);
   }
 }
 

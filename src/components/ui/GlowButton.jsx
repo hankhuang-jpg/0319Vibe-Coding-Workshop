@@ -9,9 +9,9 @@ const GlowButton = ({
     const baseStyles = "relative inline-flex items-center justify-center px-6 py-3 text-sm tracking-[0.15em] transition-all duration-700 outline-none rounded-full";
 
     const variants = {
-        primary: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20 hover:bg-[var(--color-primary)]/20 hover:border-[var(--color-primary)]/40 hover:shadow-[0_0_15px_rgba(141,164,190,0.3)]",
-        ghost: "text-zinc-500 hover:text-zinc-200 hover:text-shadow-[0_0_10px_rgba(255,255,255,0.2)]",
-        outline: "border border-white/5 text-zinc-400 hover:border-white/20 hover:text-zinc-200 hover:bg-white/[0.02]"
+        primary: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20 hover:bg-[var(--color-primary)]/20 hover:border-[var(--color-primary)]/40 hover:shadow-[0_0_15px_rgba(74,99,125,0.3)]",
+        ghost: "text-zinc-500 hover:text-zinc-800 hover:text-shadow-[0_0_10px_rgba(0,0,0,0.1)]",
+        outline: "border border-black/5 text-zinc-600 hover:border-black/20 hover:text-zinc-800 hover:bg-black/[0.02]"
     };
 
     return (

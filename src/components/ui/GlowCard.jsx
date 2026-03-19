@@ -4,10 +4,10 @@ const GlowCard = ({ children, className = '', glowOnHover = false, ...props }) =
     return (
         <div
             className={`
-        relative rounded-2xl border border-white/5 
+        relative rounded-2xl border border-black/5 
         bg-[var(--color-lumen-surface)]/30 backdrop-blur-xl
         p-6 transition-all duration-700
-        ${glowOnHover ? 'hover:border-white/10 hover:shadow-[0_0_20px_rgba(141,164,190,0.15)] hover:bg-[var(--color-lumen-surface)]/50' : ''}
+        ${glowOnHover ? 'hover:border-black/10 hover:shadow-[0_0_20px_rgba(74,99,125,0.15)] hover:bg-[var(--color-lumen-surface)]/50' : ''}
         ${className}
       `}
             {...props}

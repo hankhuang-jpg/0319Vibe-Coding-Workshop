@@ -20,7 +20,7 @@ const MinimalInput = ({
                     htmlFor={id}
                     className={`
             absolute left-0 transition-all duration-500 ease-out pointer-events-none text-xs font-light tracking-widest
-            ${isFloated ? `-top-6 ${labelColor}` : `top-1 text-zinc-600`}
+            ${isFloated ? `-top-6 ${labelColor}` : `top-1 text-zinc-400`}
           `}
                 >
                     {label}
@@ -30,7 +30,7 @@ const MinimalInput = ({
                 id={id}
                 type={type}
                 className="
-          w-full bg-transparent border-0 border-b border-white/10 py-1 text-zinc-200 font-light tracking-wider
+          w-full bg-transparent border-0 border-b border-black/10 py-1 text-zinc-800 font-light tracking-wider
           focus:ring-0 focus:outline-none focus:border-[var(--color-primary)]/50
           transition-colors duration-500
         "
@@ -40,7 +40,7 @@ const MinimalInput = ({
             />
             {/* 聚焦時的底部光暈線 */}
             <div
-                className={`absolute bottom-0 left-0 h-[1px] bg-[var(--color-primary)] transition-all duration-700 ease-out ${isFocused ? 'w-full shadow-[0_0_8px_rgba(141,164,190,0.6)]' : 'w-0'}`}
+                className={`absolute bottom-0 left-0 h-[1px] bg-[var(--color-primary)] transition-all duration-700 ease-out ${isFocused ? 'w-full shadow-[0_0_8px_rgba(74,99,125,0.6)]' : 'w-0'}`}
             ></div>
         </div>
     );

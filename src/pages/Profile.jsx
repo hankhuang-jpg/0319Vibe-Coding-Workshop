@@ -30,7 +30,7 @@ const Profile = () => {
             <div className="w-full max-w-4xl flex justify-between items-end mb-16">
                 <div>
                     <h2 className="text-zinc-500 font-light tracking-[0.2em] text-sm mb-2">USER SPACE</h2>
-                    <h1 className="text-3xl font-light text-zinc-200 tracking-widest glow-text">
+                    <h1 className="text-3xl font-light text-zinc-800 tracking-widest glow-text">
                         個人檔案
                     </h1>
                 </div>
@@ -55,7 +55,7 @@ const Profile = () => {
                             {/* 點擊上傳區域 */}
                             <div
                                 onClick={() => fileInputRef.current?.click()}
-                                className="relative w-24 h-24 rounded-full border border-[var(--color-primary)]/20 flex flex-col items-center justify-center bg-[var(--color-primary)]/5 shadow-[0_0_20px_rgba(141,164,190,0.05)] cursor-pointer group overflow-hidden transition-all duration-300 hover:border-[var(--color-primary)]/50"
+                                className="relative w-24 h-24 rounded-full border border-[var(--color-primary)]/20 flex flex-col items-center justify-center bg-[var(--color-primary)]/5 shadow-[0_0_20px_rgba(74,99,125,0.05)] cursor-pointer group overflow-hidden transition-all duration-300 hover:border-[var(--color-primary)]/50"
                             >
                                 {avatar ? (
                                     <>
@@ -82,7 +82,7 @@ const Profile = () => {
                             {avatar && (
                                 <button
                                     onClick={handleAvatarDelete}
-                                    className="text-[10px] text-zinc-600 hover:text-red-400 flex items-center gap-1.5 tracking-widest transition-colors outline-none"
+                                    className="text-[10px] text-zinc-400 hover:text-red-500 flex items-center gap-1.5 tracking-widest transition-colors outline-none"
                                 >
                                     <Trash2 size={12} />
                                     <span>移除</span>
@@ -95,28 +95,28 @@ const Profile = () => {
                             <input
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="bg-transparent border-0 border-b border-white/5 hover:border-[var(--color-primary)]/30 focus:border-[var(--color-primary)]/80 focus:ring-0 text-2xl font-light text-zinc-200 tracking-widest px-0 py-1 transition-colors outline-none w-full shadow-none"
+                                className="bg-transparent border-0 border-b border-black/5 hover:border-[var(--color-primary)]/30 focus:border-[var(--color-primary)]/80 focus:ring-0 text-2xl font-light text-zinc-800 tracking-widest px-0 py-1 transition-colors outline-none w-full shadow-none"
                                 placeholder="輸入名稱"
                             />
-                            <div className="text-xs text-zinc-600 tracking-[0.2em] mb-4">ID: LUMEN-7734</div>
+                            <div className="text-xs text-zinc-400 tracking-[0.2em] mb-4">ID: LUMEN-7734</div>
 
                             {/* 聯絡資訊 */}
                             <div className="flex flex-col gap-3">
                                 <div className="flex items-center gap-4 text-xs tracking-wider group">
-                                    <Mail size={14} className="text-zinc-600 group-focus-within:text-[var(--color-primary)] transition-colors" />
+                                    <Mail size={14} className="text-zinc-500 group-focus-within:text-[var(--color-primary)] transition-colors" />
                                     <input
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="bg-transparent border-0 border-b border-transparent hover:border-white/10 focus:border-[var(--color-primary)]/50 focus:ring-0 text-zinc-400 font-light px-0 py-1 transition-colors outline-none w-full shadow-none"
+                                        className="bg-transparent border-0 border-b border-transparent hover:border-black/10 focus:border-[var(--color-primary)]/50 focus:ring-0 text-zinc-600 font-light px-0 py-1 transition-colors outline-none w-full shadow-none"
                                         placeholder="輸入 Email"
                                     />
                                 </div>
                                 <div className="flex items-center gap-4 text-xs tracking-wider group">
-                                    <Phone size={14} className="text-zinc-600 group-focus-within:text-[var(--color-primary)] transition-colors" />
+                                    <Phone size={14} className="text-zinc-500 group-focus-within:text-[var(--color-primary)] transition-colors" />
                                     <input
                                         value={phone}
                                         onChange={(e) => setPhone(e.target.value)}
-                                        className="bg-transparent border-0 border-b border-transparent hover:border-white/10 focus:border-[var(--color-primary)]/50 focus:ring-0 text-zinc-400 font-light px-0 py-1 transition-colors outline-none w-full shadow-none"
+                                        className="bg-transparent border-0 border-b border-transparent hover:border-black/10 focus:border-[var(--color-primary)]/50 focus:ring-0 text-zinc-600 font-light px-0 py-1 transition-colors outline-none w-full shadow-none"
                                         placeholder="輸入電話號碼"
                                     />
                                 </div>
@@ -125,14 +125,14 @@ const Profile = () => {
                     </div>
 
                     {/* 數據紀錄 */}
-                    <div className="grid grid-cols-2 gap-8 border-t border-white/5 pt-8">
+                    <div className="grid grid-cols-2 gap-8 border-t border-black/5 pt-8">
                         <div>
                             <div className="text-xs text-[var(--color-primary)]/70 tracking-[0.15em] mb-2 uppercase">加入時間</div>
-                            <div className="text-lg font-light text-zinc-400">2026.03.19</div>
+                            <div className="text-lg font-light text-zinc-600">2026.03.19</div>
                         </div>
                         <div>
                             <div className="text-xs text-[var(--color-primary)]/70 tracking-[0.15em] mb-2 uppercase">總訓練留存</div>
-                            <div className="text-lg font-light text-zinc-300 drop-shadow-sm">1,402<span className="text-xs text-zinc-600 ml-1">mins</span></div>
+                            <div className="text-lg font-light text-zinc-700 drop-shadow-sm">1,402<span className="text-xs text-zinc-500 ml-1">mins</span></div>
                         </div>
                     </div>
                 </GlowCard>
@@ -141,18 +141,18 @@ const Profile = () => {
                 <div className="flex flex-col gap-6 justify-center">
                     <GlowButton variant="outline" className="w-full h-20 flex items-center justify-start px-8 text-xs tracking-[0.2em] group overflow-hidden">
                         <Settings size={18} className="text-zinc-500 mr-6 shrink-0" strokeWidth={1} />
-                        <span className="text-zinc-400 group-hover:text-zinc-200 transition-colors">系統偏好</span>
+                        <span className="text-zinc-600 group-hover:text-zinc-800 transition-colors">系統偏好</span>
                     </GlowButton>
 
                     <GlowButton variant="outline" className="w-full h-20 flex items-center justify-start px-8 text-xs tracking-[0.2em] group border-red-900/10 hover:border-red-500/20 hover:bg-red-500/5 hover:text-red-400">
                         <LogOut size={18} className="text-red-900/40 group-hover:text-red-500/60 transition-colors mr-6 shrink-0" strokeWidth={1} />
-                        <span className="text-zinc-500 group-hover:text-red-400/80 transition-colors">中斷連線</span>
+                        <span className="text-zinc-500 group-hover:text-red-500/80 transition-colors">中斷連線</span>
                     </GlowButton>
                 </div>
             </div>
 
             {/* 靜謐結語 */}
-            <div className="mt-24 text-xs text-zinc-700 tracking-[0.4em] font-light">
+            <div className="mt-24 text-xs text-zinc-400 tracking-[0.4em] font-light">
                 與空間同步呼吸
             </div>
         </div>

@@ -75,19 +75,19 @@ const Workout = () => {
                 <h2 className="text-zinc-600 font-light tracking-[0.4em] text-xs uppercase mb-8">CURRENT FOCUS</h2>
 
                 {/* 極大、極細的數字字體，營造時間流動的寂靜感 */}
-                <div className={`text-7xl sm:text-9xl font-light tracking-widest transition-all duration-1000 ${isActive ? 'text-[var(--color-primary)] glow-text drop-shadow-md' : 'text-zinc-400 opacity-50'}`}>
-                    {formatTime(seconds)}<span className="text-2xl sm:text-4xl text-zinc-600 ml-4">{isActive ? '.00' : ''}</span>
+                <div className={`text-7xl sm:text-9xl font-light tracking-widest transition-all duration-1000 ${isActive ? 'text-[var(--color-primary)] glow-text drop-shadow-md' : 'text-zinc-600 opacity-50'}`}>
+                    {formatTime(seconds)}<span className="text-2xl sm:text-4xl text-zinc-400 ml-4">{isActive ? '.00' : ''}</span>
                 </div>
 
                 <div className="mt-16 flex gap-8">
                     <GlowButton onClick={() => setIsActive(!isActive)} variant={isActive ? "ghost" : "primary"} className="!w-16 !h-16 !p-0 !rounded-full">
-                        {isActive ? <Square size={20} className="text-zinc-400" /> : <Play size={20} className="ml-1" />}
+                        {isActive ? <Square size={20} className="text-zinc-600" /> : <Play size={20} className="ml-1" />}
                     </GlowButton>
                 </div>
             </div>
 
             {/* 紀錄表單區塊 - 強化功能、留存資料 */}
-            <div className="w-full max-w-md flex flex-col gap-8 z-10 bg-[var(--color-lumen-surface)]/20 p-8 rounded-2xl border border-white/5 backdrop-blur-md shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+            <div className="w-full max-w-md flex flex-col gap-8 z-10 bg-[var(--color-lumen-surface)]/20 p-8 rounded-2xl border border-black/5 backdrop-blur-md shadow-[0_0_30px_rgba(0,0,0,0.08)]">
                 <h3 className="text-xs text-zinc-500 tracking-[0.2em] mb-2 text-center relative">RECORD</h3>
 
                 <MinimalInput
@@ -109,8 +109,8 @@ const Workout = () => {
                                 onClick={() => setTag(tag === t ? '' : t)}
                                 className={`text-[10px] px-4 py-1.5 rounded-full border transition-all duration-300 tracking-widest outline-none
                                     ${tag === t
-                                        ? 'border-[var(--color-primary)] text-[var(--color-primary)] shadow-[0_0_8px_rgba(141,164,190,0.3)] bg-[var(--color-primary)]/10'
-                                        : 'border-white/10 text-zinc-500 hover:border-white/30 hover:text-zinc-300'}`}
+                                        ? 'border-[var(--color-primary)] text-[var(--color-primary)] shadow-[0_0_8px_rgba(74,99,125,0.3)] bg-[var(--color-primary)]/10'
+                                        : 'border-black/10 text-zinc-600 hover:border-black/30 hover:text-zinc-800'}`}
                             >
                                 {t}
                             </button>
@@ -147,22 +147,22 @@ const Workout = () => {
 
                 {/* 歷史紀錄展示 (即時反饋) */}
                 {records.length > 0 && (
-                    <div className="mt-6 flex flex-col gap-2 border-t border-white/5 pt-4">
+                    <div className="mt-6 flex flex-col gap-2 border-t border-black/5 pt-4">
                         {records.map((r) => (
-                            <div key={r.id || r.exercise} className="group flex justify-between items-center text-[11px] font-light tracking-widest text-zinc-400 fade-in-slow hover:bg-white/[0.02] p-2 -mx-2 rounded-lg transition-colors">
+                            <div key={r.id || r.exercise} className="group flex justify-between items-center text-[11px] font-light tracking-widest text-zinc-600 fade-in-slow hover:bg-black/[0.02] p-2 -mx-2 rounded-lg transition-colors">
                                 <div className="flex items-center gap-3">
                                     {r.tag && <span className="text-[10px] text-[var(--color-primary)]/80 border border-[var(--color-primary)]/30 px-2 py-0.5 rounded-sm bg-[var(--color-primary)]/5">{r.tag}</span>}
-                                    <span className="text-zinc-200">{r.exercise}</span>
+                                    <span className="text-zinc-800">{r.exercise}</span>
                                 </div>
                                 <div className="flex items-center gap-4">
-                                    <div className="text-zinc-500 flex gap-3 text-right items-center">
+                                    <div className="text-zinc-600 flex gap-3 text-right items-center">
                                         {r.weight && <span>{r.weight} <span className="text-[9px] opacity-50">kg</span></span>}
                                         {r.reps && <span>{r.reps} <span className="text-[9px] opacity-50">reps</span></span>}
-                                        {r.time && r.time !== '00:00' && <span className="text-[var(--color-primary)]/60 text-[10px] ml-2 font-mono py-0.5 px-2 border border-white/5 rounded-full">{r.time}</span>}
+                                        {r.time && r.time !== '00:00' && <span className="text-[var(--color-primary)]/80 text-[10px] ml-2 font-mono py-0.5 px-2 border border-black/5 rounded-full">{r.time}</span>}
                                     </div>
                                     <button
                                         onClick={() => handleDeleteRecord(r.id)}
-                                        className="opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-red-400/80 transition-all duration-300 outline-none pointer-events-none group-hover:pointer-events-auto"
+                                        className="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500/80 transition-all duration-300 outline-none pointer-events-none group-hover:pointer-events-auto"
                                     >
                                         <X size={14} />
                                     </button>

@@ -18,7 +18,7 @@ const Analytics = () => {
             <div className="w-full max-w-4xl flex justify-between items-end mb-12">
                 <div>
                     <h2 className="text-zinc-500 font-light tracking-[0.2em] text-sm mb-2">PROGRESS</h2>
-                    <h1 className="text-3xl font-light text-zinc-200 tracking-widest glow-text">
+                    <h1 className="text-3xl font-light text-zinc-800 tracking-widest glow-text">
                         空間裡的痕跡
                     </h1>
                 </div>
@@ -27,13 +27,13 @@ const Analytics = () => {
                 <div className="h-14 flex flex-col justify-end text-right">
                     {activePoint ? (
                         <div className="fade-in-slow">
-                            <div className="text-3xl font-light text-[var(--color-primary)] drop-shadow-[0_0_15px_rgba(141,164,190,0.5)] tracking-wider">
+                            <div className="text-3xl font-light text-[var(--color-primary)] drop-shadow-[0_0_15px_rgba(74,99,125,0.5)] tracking-wider">
                                 {activePoint.value}<span className="text-sm opacity-50 ml-1">min</span>
                             </div>
                             <div className="text-xs text-zinc-500 tracking-[0.2em] mt-1 pr-1">{activePoint.date} RECORD</div>
                         </div>
                     ) : (
-                        <div className="text-xs text-zinc-600 tracking-[0.2em] uppercase font-light opacity-50 mb-2">
+                        <div className="text-xs text-zinc-400 tracking-[0.2em] uppercase font-light opacity-80 mb-2">
                             點擊或懸停光點以檢視殘留數據
                         </div>
                     )}
@@ -47,7 +47,7 @@ const Analytics = () => {
                 <div className="w-full h-full px-4 sm:px-12 pt-16 pb-12 flex justify-center">
                     <svg viewBox="0 0 1020 200" className="w-full h-full overflow-visible">
                         {/* 網格 - 極淡 */}
-                        <path d="M0 50 L1020 50 M0 100 L1020 100 M0 150 L1020 150" stroke="rgba(255,255,255,0.02)" strokeWidth="1" fill="none" />
+                        <path d="M0 50 L1020 50 M0 100 L1020 100 M0 150 L1020 150" stroke="rgba(0,0,0,0.05)" strokeWidth="1" fill="none" />
 
                         {/* 殘目光軌濾鏡 */}
                         <defs>
@@ -63,7 +63,7 @@ const Analytics = () => {
                             stroke="var(--color-primary)"
                             strokeWidth="2"
                             filter="url(#glow)"
-                            className="drop-shadow-[0_0_15px_rgba(141,164,190,0.8)] opacity-80"
+                            className="drop-shadow-[0_0_15px_rgba(74,99,125,0.8)] opacity-80"
                         />
 
                         {/* 可點擊的紀錄點 */}
@@ -108,7 +108,7 @@ const Analytics = () => {
                 </div>
 
                 {/* 底部 Y 軸簡約標籤 */}
-                <div className="absolute bottom-4 w-full px-12 sm:px-20 flex justify-between text-zinc-600 text-xs font-mono opacity-70 pointer-events-none">
+                <div className="absolute bottom-4 w-full px-12 sm:px-20 flex justify-between text-zinc-400 text-xs font-mono opacity-70 pointer-events-none">
                     <span>MON</span>
                     <span>TUE</span>
                     <span>WED</span>
