@@ -31,15 +31,23 @@ function App() {
   return (
     <div className="relative min-h-screen w-full flex bg-[var(--color-lumen-bg)] text-zinc-200 overflow-x-hidden font-sans">
 
-      {/* 隱藏式極簡導覽列 (Side Navigation) - 移除 Hover 改為完全靠狀態控制隱現 */}
+      {/* 左側邊緣感應區 (用來觸發導覽列顯示) */}
+      <div
+        className="fixed left-0 top-0 h-full w-8 z-40 bg-transparent"
+        onMouseEnter={() => setIsNavOpen(true)}
+      ></div>
+
+      {/* 隱藏式極簡導覽列 - 滑鼠懸停顯示 */}
       <nav
-        className={`fixed left-0 top-0 h-full z-50 transition-all duration-700 ease-in-out flex flex-col items-center py-8 w-20 
-          ${isNavOpen ? 'bg-[var(--color-lumen-surface)]/60 backdrop-blur-xl border-r border-white/5 shadow-glow-md' : 'bg-transparent border-r border-transparent'}`}
+        onMouseLeave={() => setIsNavOpen(false)}
+        className={`fixed left-0 top-0 h-full z-50 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col items-center py-8 w-20 
+          bg-[var(--color-lumen-surface)]/80 backdrop-blur-2xl border-r border-white/5 shadow-[0_0_30px_rgba(141,164,190,0.1)]
+          ${isNavOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
 
-        {/* 只靠這個 Menu Icon 點擊打開或關閉選單 */}
-        <div onClick={() => setIsNavOpen(!isNavOpen)} className="mb-12 flex flex-col items-center justify-center transition-opacity duration-500 cursor-pointer relative z-50 outline-none">
-          <Menu size={20} className={isNavOpen ? "text-[var(--color-primary)] glow-text" : "text-zinc-500/60 hover:text-zinc-400"} />
+        {/* Menu Icon */}
+        <div className="mb-12 flex flex-col items-center justify-center relative z-50 outline-none">
+          <Menu size={20} className={isNavOpen ? "text-[var(--color-primary)] glow-text" : "text-[var(--color-primary)]/50"} />
         </div>
 
         <div className="flex flex-col flex-1 gap-4 w-full items-center mt-10">
@@ -76,7 +84,7 @@ function App() {
       </nav>
 
       {/* 主畫面 */}
-      <main className="flex-1 min-h-screen relative z-10 pl-20 w-[calc(100%-5rem)]">
+      <main className="flex-1 min-h-screen relative z-10 w-full transition-all duration-700">
         {renderPage()}
       </main>
 
