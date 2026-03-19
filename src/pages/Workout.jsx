@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import MinimalInput from '../components/ui/MinimalInput';
 import GlowButton from '../components/ui/GlowButton';
-import { Play, Square } from 'lucide-react';
+import { Play, Square, X } from 'lucide-react';
 
 const Workout = () => {
     const [isActive, setIsActive] = useState(false);
@@ -41,6 +41,7 @@ const Workout = () => {
         if (!exercise.trim()) return; // 至少要填寫動作名稱
 
         const newRecord = {
+            id: Date.now(),
             exercise,
             weight,
             reps,
@@ -57,6 +58,10 @@ const Workout = () => {
 
         // 成功提示 2 秒後消失
         setTimeout(() => setShowSuccess(false), 2000);
+    };
+
+    const handleDeleteRecord = (id) => {
+        setRecords(records.filter(r => r.id !== id));
     };
 
     return (
@@ -142,16 +147,25 @@ const Workout = () => {
 
                 {/* 歷史紀錄展示 (即時反饋) */}
                 {records.length > 0 && (
-                    <div className="mt-6 flex flex-col gap-4 border-t border-white/5 pt-6">
-                        {records.map((r, i) => (
-                            <div key={i} className="flex justify-between items-center text-[11px] font-light tracking-widest text-zinc-400 fade-in-slow">
+                    <div className="mt-6 flex flex-col gap-2 border-t border-white/5 pt-4">
+                        {records.map((r) => (
+                            <div key={r.id || r.exercise} className="group flex justify-between items-center text-[11px] font-light tracking-widest text-zinc-400 fade-in-slow hover:bg-white/[0.02] p-2 -mx-2 rounded-lg transition-colors">
                                 <div className="flex items-center gap-3">
                                     {r.tag && <span className="text-[10px] text-[var(--color-primary)]/80 border border-[var(--color-primary)]/30 px-2 py-0.5 rounded-sm bg-[var(--color-primary)]/5">{r.tag}</span>}
                                     <span className="text-zinc-200">{r.exercise}</span>
                                 </div>
-                                <div className="text-zinc-500 flex gap-3 text-right">
-                                    {r.weight && <span>{r.weight} <span className="text-[9px] opacity-50">kg</span></span>}
-                                    {r.reps && <span>{r.reps} <span className="text-[9px] opacity-50">reps</span></span>}
+                                <div className="flex items-center gap-4">
+                                    <div className="text-zinc-500 flex gap-3 text-right items-center">
+                                        {r.weight && <span>{r.weight} <span className="text-[9px] opacity-50">kg</span></span>}
+                                        {r.reps && <span>{r.reps} <span className="text-[9px] opacity-50">reps</span></span>}
+                                        {r.time && r.time !== '00:00' && <span className="text-[var(--color-primary)]/60 text-[10px] ml-2 font-mono py-0.5 px-2 border border-white/5 rounded-full">{r.time}</span>}
+                                    </div>
+                                    <button
+                                        onClick={() => handleDeleteRecord(r.id)}
+                                        className="opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-red-400/80 transition-all duration-300 outline-none pointer-events-none group-hover:pointer-events-auto"
+                                    >
+                                        <X size={14} />
+                                    </button>
                                 </div>
                             </div>
                         ))}
